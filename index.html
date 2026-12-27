@@ -361,19 +361,10 @@
       <div class="request-copy">
         <div class="kicker">Заявка</div>
         <h2>Расскажите, каким должен быть ваш РОБКОН</h2>
-        <p>Оставьте контакт и коротко опишите желаемый внешний вид. Заявка будет подготовлена для отправки в ООО РОБКОН.</p>
+        <p>Оставьте контакт и коротко опишите желаемый внешний вид. Укажите количество роботов и желаемый срок получения.</p>
         <div class="contact">Email компании: <a href="mailto:kamilazatovich12@gmail.com">kamilazatovich12@gmail.com</a></div>
       </div>
-      <form class="form-card" id="requestForm">
-        <div class="form-grid">
-          <div class="field"><label for="name">Ваше имя *</label><input id="name" name="name" required autocomplete="name"></div>
-          <div class="field"><label for="contact">Телефон или email *</label><input id="contact" name="contact" required autocomplete="email"></div>
-          <div class="field full"><label for="type">Для кого нужен робот?</label><select id="type" name="type"><option>Для ребёнка / семьи</option><option>В подарок</option><option>Для себя</option><option>Для школы или кружка</option><option>Другое</option></select></div>
-          <div class="field full"><label for="idea">Каким вы хотите видеть робота? *</label><textarea id="idea" name="idea" required placeholder="Например: компактный робот-исследователь в космическом стиле"></textarea></div>
-        </div>
-        <div class="form-actions"><button class="btn" type="submit">Отправить заявку</button><span class="form-note">Нажатие откроет почтовое приложение с уже заполненным текстом заявки.</span></div>
-        <div class="form-status" id="formStatus">Письмо подготовлено. Если почтовое приложение не открылось, отправьте заявку вручную на адрес компании.</div>
-      </form>
+      <div style="background:#fff;border:1px solid #1623391c;border-radius:20px;padding:clamp(20px,4vw,36px);align-self:center;min-width:0;color:#192134;box-sizing:border-box"><a href="https://forms.yandex.ru/u/6b30f45a6f1ca4927c5bfbe6" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:17px 12px;border-radius:12px;background:#423ad1;color:#fff;font:600 17px/1.35 system-ui;text-decoration:none">Оставить заявку ↗</a><p style="font:400 14px/1.5 system-ui;color:#515e70;margin:14px 0 0;text-align:center">Яндекс Форма откроется в новой вкладке</p></div>
     </div>
   </section>
 </main>
@@ -391,23 +382,6 @@
   mobileBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-  const requestForm = document.getElementById('requestForm');
-  requestForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const name = document.getElementById('name').value.trim();
-    const contact = document.getElementById('contact').value.trim();
-    const type = document.getElementById('type').value;
-    const idea = document.getElementById('idea').value.trim();
-    const subject = encodeURIComponent('Заявка с сайта РОБКОН — ' + name);
-    const body = encodeURIComponent(
-      'Имя: ' + name + '\n' +
-      'Контакт: ' + contact + '\n' +
-      'Для кого нужен робот: ' + type + '\n\n' +
-      'Пожелания по внешнему виду:\n' + idea
-    );
-    document.getElementById('formStatus').style.display = 'block';
-    window.location.href = 'mailto:kamilazatovich12@gmail.com?subject=' + subject + '&body=' + body;
-  });
-</script>
+  </script>
 </body>
 </html>
